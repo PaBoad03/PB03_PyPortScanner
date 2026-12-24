@@ -14,8 +14,11 @@ I also used the ipaddress module, but only for checking whether an input is a va
 
 ### Functions.
 1 TEST: GetAndPrintHostAndIP() - Just for learning...
+
 2 TEST: CreateSocket() - Opens a socket (TCP (skt.SOCK_STREAM)) and attempts a connection to port 80 on a target IPV4 address
+
 3 USED: readIPV4() - prompts the user for an IPV4 address and checks wether it is valid 
+
 4 USED: PopTCPScan() - "Popular TCP Port Scan"... uses the same methodology as function 2, but inside a for loop (on a list of common tcp ports)
 
 for now this will be it... I'll try the custom port scan soon.
