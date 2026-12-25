@@ -1,5 +1,6 @@
 import socket as skt #"Low level networking interface, should work on any UNIX based system"
 import ipaddress as ip 
+import netports as ntp
 
 COMMON_TCP_PORTS = [20,21,22,23,25,53,67,68,69,80,110,111,123,135,137,138,139,143,161,162,443,445,500,514,520,631,993,995,1434,1723,1900,3306,3389,4500,5900,8080,49152]
 
@@ -46,6 +47,9 @@ def readIPV4():
 
 def PopTCPScan(obj_ipaddr):
 
+    print(f"Commencing popular port scan on {obj_ipaddr}\n")
+    open_ports = []
+
     for port in COMMON_TCP_PORTS:
 
         try:
@@ -57,10 +61,59 @@ def PopTCPScan(obj_ipaddr):
             print(f"Unexpected error for port {port}: {err}")
         else:
             print(f"SUCCESS! connection to {obj_ipaddr}, port {port}, established")
+            open_ports.append(port)
             connection.close()
+
+    if open_ports.count != 0:
+        print(f"Open ports on {obj_ipaddr} : {open_ports}")
+    
+
+#Attempt 4, Custom TCP ports.
+def InsertCustomPorts(): 
+    try:
+        custom = [int(port) for port in input("Enter multiple ports (sepparated by a comma):\n").split(',')]
+        ntp.check_ports(custom) #Check TCP/UDP ports in the range 1 to 65535
+    except ntp.NetportsValueError as val: 
+        print(f"Error, invalid port ({val})")
+    except TypeError as typerror:
+        print(f"Error, Inputs must be inetegers ({typerror})")
+    else:
+        clean = ntp.itcp(custom) #Sorts ports
+        print(f"Ports Valid ({clean})\n")
+        return clean
+
+def SpecificPortScan(obj_ipaddr,port_list): #so, here I only changed the list recieved by the function. It's basically the same function as PopTCPScan()
+
+    print(f"Commencing port scan on {obj_ipaddr} : {port_list}\n")
+    open_ports = []
+
+    for port in port_list:
+
+        try:
+            connection = skt.create_connection((obj_ipaddr, port), timeout = 1) #This will try to create a connection to the host's ip address' port [port] (if open)
         
+        except skt.timeout as tmt:
+            print(f"Connection time-out for port {port} ({tmt})")
+        except Exception as err:
+            print(f"Unexpected error for port {port}: {err}")
+        else:
+            print(f"SUCCESS! connection to {obj_ipaddr}, port {port}, established")
+            connection.close()
+            open_ports.append(port)
 
+    if open_ports.count != 0:
+        print(f"Open ports on {obj_ipaddr} : {open_ports}")
 
-dir_ip = readIPV4()
+user_selected_ip = readIPV4()
 
-PopTCPScan(dir_ip)
+while True:
+    selection = int(input("Please type: \n 1. for a popular TCP port scan \n 2. for manual selection of TCP ports to scan\n"))
+    if selection == 1:
+        PopTCPScan(user_selected_ip)
+        break
+    elif selection == 2:
+        user_selected_ports = InsertCustomPorts()
+        SpecificPortScan(user_selected_ip,user_selected_ports)
+        break
+    else:
+        print("Invalid input\n")

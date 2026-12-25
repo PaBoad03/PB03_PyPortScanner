@@ -22,3 +22,28 @@ I also used the ipaddress module, but only for checking whether an input is a va
 4 USED: PopTCPScan() - "Popular TCP Port Scan"... uses the same methodology as function 2, but inside a for loop (on a list of common tcp ports)
 
 for now this will be it... I'll try the custom port scan soon.
+
+## EDIT 2:
+
+Custom port scan is here!
+
+I installed the "netports" package (pip install netports) for checking validity of ports and sorting them (when entered by the user)
+
+### New Functions:
+
+5 USED: InsertCustomPorts() - prompts the user for ports separated by commas, then sorts them with netports (itcp())
+
+6 USED: SpecificPortScan() - Basically the same as PopTCPScan(), but scans the ports chosen by the user.
+
+### Menu:
+
+Made a basic while True menu... :v
+
+After entering the ip, you choose 1 for scanning popular ports, or 2 por your own ports.
+
+
+## NEXT STEPS:
+
+I'll probably improve upon the invalid input handling.
+
+Also, I still want to know what is running on each port and fine tune the timeout times on the created connections.
